@@ -1,5 +1,9 @@
 # مواعيد القطار والمترو — Cairo transit departures
 
+**Live: https://ahmed1mohsen.github.io/cairo-transit/** — deployed by
+`.github/workflows/deploy.yml` on every push to `main`; the timetable it serves
+is at `/api/timetable.json`, refreshed daily by `.github/workflows/refresh.yml`.
+
 An Arabic-first, RTL web app that shows the next departures for Cairo's Green
 Line 3 (GL3) and the LRT (the New Administrative Capital line), built from the
 operator's published timetable (Mobility Cairo / RATP Dev,
