@@ -18,8 +18,10 @@ permissions:
   pages: write
   id-token: write
 
+# its own group: a push to main cancels an in-progress "pages" run, and that
+# must not kill a harvest that is eight minutes in
 concurrency:
-  group: pages
+  group: refresh
   cancel-in-progress: false
 
 jobs:
