@@ -28,7 +28,7 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     outputs:
-      changed: ${{ steps.commit.outputs.changed }}
+      data_changed: ${{ steps.commit.outputs.data_changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,39 +38,45 @@ jobs:
       - name: Harvest, build and pack
         run: python3 pipeline/refresh.py
 
-      - name: Commit the timetable if it changed
+      - name: Commit the timetable and the history
         id: commit
         run: |
-          if git diff --quiet -- src/timetable.json; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "timetable unchanged; nothing to commit"
-            exit 0
-          fi
           git config user.name  "transit-refresh"
           git config user.email "actions@users.noreply.github.com"
-          git add src/timetable.json
-          git commit -m "timetable: refresh $(TZ=Africa/Cairo date +%F)"
+          git add src/timetable.json TIMETABLE_HISTORY.md
+          if git diff --cached --quiet; then
+            echo "nothing to record"
+            echo "data_changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --cached --name-only | grep -qx 'src/timetable.json'; then
+            echo "data_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "data_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          # [skip ci]: a history-only commit must not redeploy the site, and when
+          # the data did move this same run deploys it a few steps below
+          git commit -m "timetable: check $(TZ=Africa/Cairo date +%F) [skip ci]"
           git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # A push made with GITHUB_TOKEN does not trigger deploy.yml, so this
       # workflow deploys the site itself when it has new data.
       - uses: actions/setup-node@v4
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.data_changed == 'true'
         with:
           node-version: '20'
           cache: npm
       - run: npm ci
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.data_changed == 'true'
       - run: npm run build
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.data_changed == 'true'
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.data_changed == 'true'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.data_changed == 'true'
         with:
           path: dist
       - uses: actions/deploy-pages@v4
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.data_changed == 'true'

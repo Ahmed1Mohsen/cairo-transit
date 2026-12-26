@@ -3,6 +3,12 @@ name: Deploy site
 on:
   push:
     branches: [main]
+    # the daily check commits its history line on quiet days too; that is not a
+    # reason to rebuild and redeploy the site
+    paths-ignore:
+      - 'TIMETABLE_HISTORY.md'
+      - 'docs/**'
+      - '*.md'
   workflow_dispatch:
 
 permissions:

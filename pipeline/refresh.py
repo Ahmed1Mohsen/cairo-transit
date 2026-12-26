@@ -18,7 +18,7 @@ Rules carried over from docs/RUNBOOK.md:
 Test the build half without 600 API calls:
   TRANSIT_OFFLINE_HARVEST=pipeline/sample-harvest python3 pipeline/refresh.py
 """
-import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +32,25 @@ OFFLINE = os.environ.get("TRANSIT_OFFLINE_HARVEST")
 # committed with the source and seeded into each run's harvest folder: the run
 # only ever re-fetches departures.
 SEED = os.path.join(HERE, "sample-harvest")
+# one line per check, committed whether or not the timetable moved
+HISTORY = os.path.join(ROOT, "TIMETABLE_HISTORY.md")
+HISTORY_HEADER = """# Timetable history
+
+One line per scheduled check of the operator's feed, oldest first, appended by
+`pipeline/refresh.py` and committed by `.github/workflows/refresh.yml`.
+
+- **checked**: the date the check ran.
+- **data date**: the date the timetable content was last pulled (`meta.pulled`).
+- **hash**: sha256 of the timetable payload (times, layout, stops, lines,
+  headsigns) with the check dates stripped, so it changes only when the
+  timetable itself does.
+- **LRT / GL3**: departures in the weekday / Friday / Saturday sample, in that
+  order.
+- **what changed**: compared with the previous line.
+
+| checked | data date | hash | LRT wd/fri/sat | GL3 wd/fri/sat | what changed |
+| --- | --- | --- | --- | --- | --- |
+"""
 
 BASE = "https://orchestra-api.ratpdev.com/v3"
 LABELS = [("weekday", "أيام الأسبوع"), ("friday", "الجمعة"), ("saturday", "السبت")]
@@ -152,6 +171,64 @@ def unpack_day(packed, label):
     return out
 
 
+def payload_hash(packed):
+    """sha256 of the timetable itself, with the check dates left out."""
+    body = {k: packed.get(k) for k in ("times", "layout", "stops", "lines", "heads")}
+    blob = json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def _per_day(totals_map, rid):
+    return "/".join(str(totals_map.get(f"{d}/{rid}", 0)) for d in ("weekday", "friday", "saturday"))
+
+
+def history_row(checked, pulled, digest, totals_map, note):
+    return (f"| {checked} | {pulled} | `{digest[:8]}` | {_per_day(totals_map, 'LRT-14')} "
+            f"| {_per_day(totals_map, 'L3-57')} | {note} |")
+
+
+def change_note(previous, packed, totals_map):
+    """What actually moved, in one cell."""
+    if not previous:
+        return "first record"
+    before = totals(previous["times"])
+    parts = []
+    moved = [f"{rid} {day} {totals_map.get(k, 0) - before.get(k, 0):+d}"
+             for day in ("weekday", "friday", "saturday")
+             for rid in ("LRT-14", "L3-57")
+             for k in (f"{day}/{rid}",) if totals_map.get(k, 0) != before.get(k, 0)]
+    if moved:
+        parts.append(", ".join(moved))
+
+    def names(stops, ids):
+        return ", ".join(stops[i]["ar"] for i in ids[:3])
+
+    new_stops = sorted(set(packed["stops"]) - set(previous["stops"]))
+    gone_stops = sorted(set(previous["stops"]) - set(packed["stops"]))
+    if new_stops:
+        parts.append(f"stops +{len(new_stops)} ({names(packed['stops'], new_stops)})")
+    if gone_stops:
+        parts.append(f"stops -{len(gone_stops)} ({names(previous['stops'], gone_stops)})")
+
+    for rid in packed["heads"]:
+        a, b = set(packed["heads"][rid]), set(previous["heads"].get(rid, []))
+        if a - b:
+            parts.append(f"{rid} headsigns +{len(a - b)} ({', '.join(sorted(a - b)[:2])})")
+        if b - a:
+            parts.append(f"{rid} headsigns -{len(b - a)} ({', '.join(sorted(b - a)[:2])})")
+
+    return "**changed**: " + "; ".join(parts) if parts else "**changed** (encoding only)"
+
+
+def append_history(checked, pulled, digest, totals_map, note):
+    if not os.path.exists(HISTORY):
+        with open(HISTORY, "w", encoding="utf-8") as fh:
+            fh.write(HISTORY_HEADER)
+    with open(HISTORY, "a", encoding="utf-8") as fh:
+        fh.write(history_row(checked, pulled, digest, totals_map, note) + "\n")
+    print(f"history: {note}")
+
+
 def totals(times):
     return {f"{day}/{rid}": sum(_count(v) for dirs in per_stop.values() for v in dirs.values())
             for day, per_line in times.items()
@@ -196,6 +273,12 @@ def main():
         print(f"::warning::the operator feed published no date we can sample "
               f"(looked {LOOKAHEAD_DAYS} days ahead from {today}); "
               f"keeping the current timetable unchanged.")
+        if previous:
+            # the record matters most on the quiet days: it is how we see that
+            # the operator has stopped republishing
+            append_history(today.isoformat(), previous["meta"]["pulled"],
+                           payload_hash(previous), totals(previous["times"]),
+                           "no date sampled")
         return 0
     if "weekday" not in picked:
         print("::error::the feed serves no weekday we can sample, and the layout "
@@ -289,8 +372,12 @@ def main():
     json.dump(packed, open(tmp, "w"), ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, TARGET)
 
+    digest = payload_hash(packed)
+    append_history(today.isoformat(), packed["meta"]["pulled"], digest, new_totals,
+                   "unchanged" if unchanged else change_note(previous, packed, new_totals))
+
     print(f"timetable: {'unchanged' if unchanged else 'CHANGED'} · pulled {packed['meta']['pulled']}"
-          f" · checked {today} · dates {packed['meta']['dateMap']}")
+          f" · checked {today} · dates {packed['meta']['dateMap']} · hash {digest[:8]}")
     print("totals:", json.dumps(new_totals, sort_keys=True))
     if unchanged:
         print("::notice::no timetable change; only the checked date moved")
