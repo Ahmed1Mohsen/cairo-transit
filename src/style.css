@@ -712,3 +712,14 @@ body {
 }
 
 .tr-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* On a wide screen the page sits in a 480px column, so the sheets should too:
+   a fixed inset:0 sheet spans the whole desktop window otherwise. */
+@media (min-width: 520px) {
+    .tr-sheetwrap {
+        left: 50%;
+        right: auto;
+        width: 480px;
+        transform: translateX(-50%);
+    }
+}
