@@ -329,3 +329,39 @@ What changed, and what it means for the steps above:
   python3 pipeline/refresh.py` rebuilds the exact published dataset (L3-57
   12427/10101/11145, LRT-14 1823/1076/1534), reports "unchanged", keeps
   `pulled` at 2026-12-22 and moves `checked`.
+
+## 2026-12-26 (evening) — the feed went quiet with a 200
+
+The operator changed how it refuses dates it does not publish. Until today a
+date past the window returned HTTP 422; from today the same date returns
+**HTTP 200 with an empty departures list**. Checked directly at 18:14 Cairo:
+2026-12-27 and 2026-12-31 return 60 departures at the first LRT stop, while
+2027-01-01, 2027-01-02, 2027-01-03 and 2027-01-08 all return 200 with 0.
+
+That silently broke `refresh.py`'s `served()`, which tested the status code
+only: it would have called every 2027 date "served", harvested nothing, tripped
+the FLOORS guard and failed red on the first scheduled run.
+
+Now:
+- `served()` counts a date as published only when the 200 carries departures.
+  It also honours `Retry-After` on 429 and tries six times, because the probe
+  can burst when it walks 21 days ahead.
+- If nothing at all can be sampled, `refresh.py` prints a `::warning::`, leaves
+  the timetable untouched and exits 0. A quiet feed is not a failure; a red run
+  every morning would only repeat itself.
+- A Friday or Saturday the feed will not serve is carried from the last good
+  timetable, decoded back out of the packed file and re-encoded with this run's
+  heads, so the carried day stays consistent with the rest.
+- `unchanged` now compares decoded departures rather than packed strings: a new
+  headsign renumbers the packed form without changing a single departure, and
+  that must not move the "بيانات" date.
+- `TRANSIT_TODAY` overrides "today" for testing the date logic. The workflow
+  never sets it.
+
+Verified on 2026-12-26:
+- simulated 2027-01-02: nothing served, warning printed, exit 0, timetable
+  byte-identical;
+- weekday served with Friday and Saturday quiet (what the 04:20 run does):
+  exit 0, carried days intact, totals 12427/10101/11145 and 1823/1076/1534,
+  result byte-identical, so nothing is committed for no reason;
+- offline rebuild from sample-harvest: unchanged, as before.

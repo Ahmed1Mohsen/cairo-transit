@@ -39,6 +39,11 @@ LOOKAHEAD_DAYS = 21
 
 
 def today_cairo():
+    # TRANSIT_TODAY is for testing the date logic (e.g. against a 2027 date);
+    # the workflow never sets it.
+    override = os.environ.get("TRANSIT_TODAY")
+    if override:
+        return date.fromisoformat(override)
     return datetime.now(timezone(timedelta(hours=2))).date()
 
 
@@ -62,21 +67,29 @@ def probe_stop():
 
 
 def served(rid, stop, d):
-    """Is this date inside the operator's published window?"""
+    """Does the feed publish a timetable for this date?
+
+    It says no two ways: HTTP 422 (until 2026-12-26) and HTTP 200 with an empty
+    departures list (from 2026-12-26, for every date past the published window).
+    Only a 200 that actually carries departures counts as served.
+    """
     q = urllib.parse.urlencode({"networkId": "cairo", "routeId": rid, "stopId": stop,
                                 "atDate": d.isoformat(), "atTime": "04:50", "timesCount": 1})
     req = urllib.request.Request(BASE + "/next-departures?" + q, headers={"User-Agent": "Mozilla/5.0"})
-    for attempt in range(3):
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
-                return r.status == 200
+                body = json.loads(r.read().decode())
+                return bool(body.get("departures"))
         except urllib.error.HTTPError as e:
             if e.code == 422:
                 return False
-            time.sleep(2 + attempt * 3)
+            # the feed throttles bursts with 429 and a Retry-After
+            wait = int(e.headers.get("Retry-After") or 0) or 2 + attempt * 3
+            time.sleep(min(wait, 30))
         except Exception:
             time.sleep(2 + attempt * 3)
-    raise SystemExit(f"could not reach the operator API to check {d}")
+    raise SystemExit(f"could not reach the operator API to check {d} after 6 attempts")
 
 
 def pick_dates(today, rid, stop):
@@ -85,9 +98,11 @@ def pick_dates(today, rid, stop):
     for label, _ in LABELS:
         d = today + timedelta(days=1)
         for _ in range(LOOKAHEAD_DAYS):
-            if label_of(d) == label and served(rid, stop, d):
-                picked[label] = d
-                break
+            if label_of(d) == label:
+                if served(rid, stop, d):
+                    picked[label] = d
+                    break
+                time.sleep(0.4)          # do not burst the operator's API
             d += timedelta(days=1)
         else:
             missing.append(label)
@@ -101,6 +116,36 @@ def _count(v):
     if isinstance(v, str):
         return 0 if not v else v.count(",") + 1
     return len(v)
+
+
+def decode(times, heads):
+    """Normalise either shape to {(day, line, stop, dir): [(minutes, headsign), ...]}.
+
+    `times` is a list of {"t", "h"} in app-data.json and a packed
+    "minutes:headsignIndex" string in the file the site serves.
+    """
+    out = {}
+    for day, per_line in times.items():
+        for rid, per_stop in per_line.items():
+            for sid, dirs in per_stop.items():
+                for dn, v in dirs.items():
+                    if isinstance(v, str):
+                        pairs = [(int(a), heads[rid][int(b)])
+                                 for a, b in (x.split(":") for x in v.split(","))] if v else []
+                    else:
+                        pairs = [(int(x["t"][:2]) * 60 + int(x["t"][3:5]), x["h"]) for x in v]
+                    out[(day, rid, sid, dn)] = pairs
+    return out
+
+
+def unpack_day(packed, label):
+    """One day of the packed timetable, back in app-data.json's shape."""
+    out = {}
+    for (_day, rid, sid, dn), pairs in decode({label: packed["times"][label]},
+                                              packed["heads"]).items():
+        out.setdefault(rid, {}).setdefault(sid, {})[dn] = [
+            {"t": f"{m // 60:02d}:{m % 60:02d}", "h": h} for m, h in pairs]
+    return out
 
 
 def totals(times):
@@ -140,9 +185,17 @@ def main():
         print("served sample dates:", sorted((k, str(v)) for k, v in picked.items()),
               "carried:", missing)
 
+    if not picked:
+        # Nothing to sample. The feed is quiet past its published window, which
+        # is normal at the turn of a timetable. Keep the last good timetable and
+        # pass: a red run every morning would only say the same thing again.
+        print(f"::warning::the operator feed published no date we can sample "
+              f"(looked {LOOKAHEAD_DAYS} days ahead from {today}); "
+              f"keeping the current timetable unchanged.")
+        return 0
     if "weekday" not in picked:
-        print("::error::the operator feed serves no weekday we can sample; "
-              "keeping the current timetable unchanged.")
+        print("::error::the feed serves no weekday we can sample, and the layout "
+              "is built from one; not touching the timetable.")
         return 1
     carried = [l for l in missing if previous and l in previous["meta"]["dateMap"]]
     if len(carried) != len(missing):
@@ -181,8 +234,11 @@ def main():
     fresh = json.load(open(APP_DATA))
     fresh["meta"]["dateMap"] = {l: d for l, d, _ in days}
     fresh["meta"]["days"] = {l: ar for l, ar in LABELS}
-    for label in carried:                     # keep the last good sample of that day
-        fresh["times"][label] = previous["times"][label]
+    for label in carried:
+        # The feed will not serve this day, so keep the last good sample of it.
+        # previous is the packed file, so decode it back to app-data's shape and
+        # let the packer re-encode it with this run's heads.
+        fresh["times"][label] = unpack_day(previous, label)
         fresh["meta"]["dateMap"][label] = previous["meta"]["dateMap"][label]
 
     json.dump(fresh, open(APP_DATA, "w"), ensure_ascii=False)
@@ -206,8 +262,11 @@ def main():
             print(f"::error::{key} fell from {old_totals[key]} to {n} departures. Not publishing.")
             return 1
 
+    # Compare what the timetable says, not how it is encoded: a new headsign can
+    # renumber the packed strings without changing a single departure.
     unchanged = bool(previous) and all(packed.get(k) == previous.get(k)
-                                       for k in ("times", "layout", "stops", "lines"))
+                                       for k in ("layout", "stops", "lines")) \
+        and decode(packed["times"], packed["heads"]) == decode(previous["times"], previous["heads"])
     packed["meta"]["pulled"] = previous["meta"]["pulled"] if unchanged else today.isoformat()
     packed["meta"]["checked"] = today.isoformat()
     json.dump(packed, open(tmp, "w"), ensure_ascii=False, separators=(",", ":"))
