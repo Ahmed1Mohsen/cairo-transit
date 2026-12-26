@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""One scheduled refresh: harvest -> build -> pack -> src/timetable.json.
+
+Runs on GitHub Actions on a cron (see .github/workflows/refresh.yml). It works
+out the three sample dates itself, harvests them, and only writes the timetable
+when every day it harvested came back whole.
+
+Rules carried over from docs/RUNBOOK.md:
+  * the operator refuses an atTime in the past for today, so every sample date
+    is at least one day out;
+  * the feed only publishes a limited window of dates (it refused 2027-01-01
+    with HTTP 422 on 2026-12-26). A date the feed will not serve is carried
+    from the last good timetable instead of being re-harvested, and if the
+    weekday itself cannot be served the run fails loudly;
+  * pulled (the data date) only moves when the timetable actually changes,
+    checked (the check date) moves on every run.
+
+Test the build half without 600 API calls:
+  TRANSIT_OFFLINE_HARVEST=pipeline/sample-harvest python3 pipeline/refresh.py
+"""
+import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+from datetime import date, datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(HERE, "work")
+HARVEST = os.path.join(OUT, "harvest")
+APP_DATA = os.path.join(OUT, "app-data.json")
+TARGET = os.path.join(ROOT, "src", "timetable.json")
+OFFLINE = os.environ.get("TRANSIT_OFFLINE_HARVEST")
+
+BASE = "https://orchestra-api.ratpdev.com/v3"
+LABELS = [("weekday", "أيام الأسبوع"), ("friday", "الجمعة"), ("saturday", "السبت")]
+
+# A whole day for these two lines, from every run since 2026-12-19.
+FLOORS = {"L3-57": 8000, "LRT-14": 700}
+# How far ahead to look for a served date of each kind.
+LOOKAHEAD_DAYS = 21
+
+
+def today_cairo():
+    return datetime.now(timezone(timedelta(hours=2))).date()
+
+
+def label_of(d):
+    if d.weekday() == 4:
+        return "friday"
+    if d.weekday() == 5:
+        return "saturday"
+    return "weekday"
+
+
+def probe_stop():
+    for rid in ("LRT-14", "L3-57"):
+        for base in (HARVEST, os.path.join(HERE, "sample-harvest")):
+            p = os.path.join(base, f"stops_{rid}.json")
+            if os.path.exists(p):
+                stops = [x for x in json.load(open(p)) if not x["stopId"].startswith("place_")]
+                if stops:
+                    return rid, stops[0]["stopId"]
+    raise SystemExit("no stops_*.json to probe the feed with")
+
+
+def served(rid, stop, d):
+    """Is this date inside the operator's published window?"""
+    q = urllib.parse.urlencode({"networkId": "cairo", "routeId": rid, "stopId": stop,
+                                "atDate": d.isoformat(), "atTime": "04:50", "timesCount": 1})
+    req = urllib.request.Request(BASE + "/next-departures?" + q, headers={"User-Agent": "Mozilla/5.0"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.status == 200
+        except urllib.error.HTTPError as e:
+            if e.code == 422:
+                return False
+            time.sleep(2 + attempt * 3)
+        except Exception:
+            time.sleep(2 + attempt * 3)
+    raise SystemExit(f"could not reach the operator API to check {d}")
+
+
+def pick_dates(today, rid, stop):
+    """Next served weekday / Friday / Saturday, each at least a day out."""
+    picked, missing = {}, []
+    for label, _ in LABELS:
+        d = today + timedelta(days=1)
+        for _ in range(LOOKAHEAD_DAYS):
+            if label_of(d) == label and served(rid, stop, d):
+                picked[label] = d
+                break
+            d += timedelta(days=1)
+        else:
+            missing.append(label)
+    return picked, missing
+
+
+def _count(v):
+    """A departure count, for both shapes times comes in: a list of {t,h} (from
+    app-data.json) or the packed "minutes:headsign,..." string (from the file
+    the site serves)."""
+    if isinstance(v, str):
+        return 0 if not v else v.count(",") + 1
+    return len(v)
+
+
+def totals(times):
+    return {f"{day}/{rid}": sum(_count(v) for dirs in per_stop.values() for v in dirs.values())
+            for day, per_line in times.items()
+            for rid, per_stop in per_line.items()}
+
+
+def run(cmd, env=None, cwd=HERE):
+    return subprocess.run(cmd, env=env, cwd=cwd).returncode
+
+
+def main():
+    today = today_cairo()
+    os.makedirs(HARVEST, exist_ok=True)
+    previous = json.load(open(TARGET)) if os.path.exists(TARGET) else None
+
+    if OFFLINE:
+        # Build from an existing harvest folder, using the dates it contains.
+        src = os.path.abspath(os.path.join(ROOT, OFFLINE))
+        dates = {}
+        for fn in os.listdir(src):
+            if fn.startswith("d_") and fn.endswith(".json"):
+                d = date.fromisoformat(fn.rsplit("_", 1)[1][:-5])
+                dates[label_of(d)] = d
+        for fn in os.listdir(src):
+            if fn.endswith(".json"):
+                dst = os.path.join(HARVEST, fn)
+                if not os.path.exists(dst):
+                    with open(os.path.join(src, fn), "rb") as f, open(dst, "wb") as g:
+                        g.write(f.read())
+        picked, missing = dates, [l for l, _ in LABELS if l not in dates]
+        print(f"offline build from {src}: {sorted((k, str(v)) for k, v in dates.items())}")
+    else:
+        rid, stop = probe_stop()
+        picked, missing = pick_dates(today, rid, stop)
+        print("served sample dates:", sorted((k, str(v)) for k, v in picked.items()),
+              "carried:", missing)
+
+    if "weekday" not in picked:
+        print("::error::the operator feed serves no weekday we can sample; "
+              "keeping the current timetable unchanged.")
+        return 1
+    carried = [l for l in missing if previous and l in previous["meta"]["dateMap"]]
+    if len(carried) != len(missing):
+        print(f"::error::no sample date for {missing} and nothing to carry it from.")
+        return 1
+
+    days = [(l, (picked.get(l) or date.fromisoformat(previous["meta"]["dateMap"][l])).isoformat(), ar)
+            for l, ar in LABELS]
+
+    env = dict(os.environ)
+    env["TRANSIT_OUT"] = HARVEST
+    env["TRANSIT_DATES"] = json.dumps([[l, d] for l, d, _ in days if l in picked])
+
+    if not OFFLINE:
+        deadline = datetime.now() + timedelta(minutes=45)
+        for attempt in range(12):
+            rc = run([sys.executable, os.path.join(HERE, "fetch3.py"), "1200"], env=env)
+            left = [d for l, d, _ in days if l in picked
+                    for rid in ("LRT-14", "L3-57")
+                    if not os.path.exists(os.path.join(HARVEST, f"d_{rid}_{d}.json"))]
+            if rc == 0 and not left:
+                break
+            if datetime.now() > deadline:
+                print(f"::error::harvest did not finish; missing {left}")
+                return 1
+            print(f"resuming; still missing {left}", flush=True)
+
+    env2 = dict(env)
+    env2.update({"TRANSIT_HARVEST": HARVEST, "TRANSIT_APP_DATA": APP_DATA,
+                 "TRANSIT_DAYS": json.dumps(days), "TRANSIT_CHECKED": today.isoformat()})
+    env2.pop("TRANSIT_PULLED", None)
+    if run([sys.executable, os.path.join(HERE, "build_dataset.py")], env=env2, cwd=OUT) != 0:
+        print("::error::build_dataset.py failed")
+        return 1
+
+    fresh = json.load(open(APP_DATA))
+    fresh["meta"]["dateMap"] = {l: d for l, d, _ in days}
+    fresh["meta"]["days"] = {l: ar for l, ar in LABELS}
+    for label in carried:                     # keep the last good sample of that day
+        fresh["times"][label] = previous["times"][label]
+        fresh["meta"]["dateMap"][label] = previous["meta"]["dateMap"][label]
+
+    json.dump(fresh, open(APP_DATA, "w"), ensure_ascii=False)
+
+    # Pack first, then decide the dates: the comparison has to be against the
+    # shape the site serves (packed strings), not app-data.json's lists.
+    tmp = TARGET + ".new"
+    run([sys.executable, os.path.join(HERE, "make_api_json.py"), tmp, APP_DATA], cwd=HERE)
+    packed = json.load(open(tmp))
+    new_totals = totals(packed["times"])
+    old_totals = totals(previous["times"]) if previous else {}
+    for key, n in new_totals.items():
+        rid = key.split("/")[1]
+        if n < FLOORS.get(rid, 1):
+            os.remove(tmp)
+            print(f"::error::{key} came back with {n} departures, under the floor of "
+                  f"{FLOORS[rid]}. Refusing to publish a partial day.")
+            return 1
+        if old_totals.get(key) and n < old_totals[key] * 0.7:
+            os.remove(tmp)
+            print(f"::error::{key} fell from {old_totals[key]} to {n} departures. Not publishing.")
+            return 1
+
+    unchanged = bool(previous) and all(packed.get(k) == previous.get(k)
+                                       for k in ("times", "layout", "stops", "lines"))
+    packed["meta"]["pulled"] = previous["meta"]["pulled"] if unchanged else today.isoformat()
+    packed["meta"]["checked"] = today.isoformat()
+    json.dump(packed, open(tmp, "w"), ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, TARGET)
+
+    print(f"timetable: {'unchanged' if unchanged else 'CHANGED'} · pulled {packed['meta']['pulled']}"
+          f" · checked {today} · dates {packed['meta']['dateMap']}")
+    print("totals:", json.dumps(new_totals, sort_keys=True))
+    if unchanged:
+        print("::notice::no timetable change; only the checked date moved")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

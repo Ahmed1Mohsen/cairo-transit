@@ -1,0 +1,888 @@
+[
+ {
+  "stopId": "139883",
+  "stopName": "El Abassiya",
+  "stopLat": 30.071985,
+  "stopLon": 31.283375,
+  "locationType": 0,
+  "parentStation": "place_139883",
+  "wheelchairBoarding": 1,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139884",
+  "stopName": "Abdou Pasha",
+  "stopLat": 30.064781,
+  "stopLon": 31.27475,
+  "locationType": 0,
+  "parentStation": "place_139884",
+  "wheelchairBoarding": 1,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139886",
+  "stopName": "Adly Mansour",
+  "stopLat": 30.146457,
+  "stopLon": 31.42132,
+  "locationType": 0,
+  "parentStation": "place_139886",
+  "wheelchairBoarding": 1,
+  "city": "Huckstep",
+  "routeIds": [
+   "L3-57",
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139887",
+  "stopName": "El Ahram",
+  "stopLat": 30.09172,
+  "stopLon": 31.326323,
+  "locationType": 0,
+  "parentStation": "place_139887",
+  "wheelchairBoarding": 1,
+  "city": "Almazah",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139889",
+  "stopName": "Alf Maskan",
+  "stopLat": 30.119013,
+  "stopLon": 31.340187,
+  "locationType": 0,
+  "parentStation": "place_139889",
+  "wheelchairBoarding": 1,
+  "city": "Al Matar",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139890",
+  "stopName": "Attaba",
+  "stopLat": 30.052309,
+  "stopLon": 31.24677,
+  "locationType": 0,
+  "parentStation": "place_139890",
+  "wheelchairBoarding": 1,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139891",
+  "stopName": "Bab El Shaariya",
+  "stopLat": 30.054144,
+  "stopLon": 31.255877,
+  "locationType": 0,
+  "parentStation": "place_139891",
+  "wheelchairBoarding": 1,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139893",
+  "stopName": "Fair Zone",
+  "stopLat": 30.073257,
+  "stopLon": 31.30098,
+  "locationType": 0,
+  "parentStation": "place_139893",
+  "wheelchairBoarding": 1,
+  "city": "Al Estad",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139894",
+  "stopName": "EL-Qawmia",
+  "stopLat": 30.093229,
+  "stopLon": 31.209019,
+  "locationType": 0,
+  "parentStation": "place_139894",
+  "wheelchairBoarding": 1,
+  "city": "Warraq Al Arab",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139895",
+  "stopName": "EL-Bohy",
+  "stopLat": 30.082131,
+  "stopLon": 31.210534,
+  "locationType": 0,
+  "parentStation": "place_139895",
+  "wheelchairBoarding": 1,
+  "city": "Imbabah",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139897",
+  "stopName": "El Geish",
+  "stopLat": 30.061752,
+  "stopLon": 31.266882,
+  "locationType": 0,
+  "parentStation": "place_139897",
+  "wheelchairBoarding": 1,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139899",
+  "stopName": "Haroun",
+  "stopLat": 30.10137,
+  "stopLon": 31.33297,
+  "locationType": 0,
+  "parentStation": "place_139899",
+  "wheelchairBoarding": 1,
+  "city": "El-Nozha",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139900",
+  "stopName": "Heliopolis",
+  "stopLat": 30.108421,
+  "stopLon": 31.338305,
+  "locationType": 0,
+  "parentStation": "place_139900",
+  "wheelchairBoarding": 1,
+  "city": "Al Matar",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139901",
+  "stopName": "Hesham Barakat",
+  "stopLat": 30.130827,
+  "stopLon": 31.372936,
+  "locationType": 0,
+  "parentStation": "place_139901",
+  "wheelchairBoarding": 1,
+  "city": "Huckstep",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139902",
+  "stopName": "El Haykestep",
+  "stopLat": 30.143856,
+  "stopLon": 31.404697,
+  "locationType": 0,
+  "parentStation": "place_139902",
+  "wheelchairBoarding": 1,
+  "city": "Berket an Nasr",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139903",
+  "stopName": "Imbaba",
+  "stopLat": 30.075835,
+  "stopLon": 31.207469,
+  "locationType": 0,
+  "parentStation": "place_139903",
+  "wheelchairBoarding": 1,
+  "city": "Tag Ad Dewal",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139905",
+  "stopName": "Kolleyet El Banat",
+  "stopLat": 30.084038,
+  "stopLon": 31.329018,
+  "locationType": 0,
+  "parentStation": "place_139905",
+  "wheelchairBoarding": 1,
+  "city": "Al Golf",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139906",
+  "stopName": "Kit-Kat",
+  "stopLat": 30.06655,
+  "stopLon": 31.213024,
+  "locationType": 0,
+  "parentStation": "place_139906",
+  "wheelchairBoarding": 1,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139908",
+  "stopName": "Maspero",
+  "stopLat": 30.055724,
+  "stopLon": 31.232114,
+  "locationType": 0,
+  "parentStation": "place_139908",
+  "wheelchairBoarding": 1,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139909",
+  "stopName": "Nasser",
+  "stopLat": 30.0535,
+  "stopLon": 31.238734,
+  "locationType": 0,
+  "parentStation": "place_139909",
+  "wheelchairBoarding": 1,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139911",
+  "stopName": "El Nozha",
+  "stopLat": 30.127878,
+  "stopLon": 31.360039,
+  "locationType": 0,
+  "parentStation": "place_139911",
+  "wheelchairBoarding": 1,
+  "city": "Al Matar",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139913",
+  "stopName": "Omar Ibn El Khattab",
+  "stopLat": 30.140411,
+  "stopLon": 31.39413,
+  "locationType": 0,
+  "parentStation": "place_139913",
+  "wheelchairBoarding": 1,
+  "city": "Berket an Nasr",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139914",
+  "stopName": "Qubaa",
+  "stopLat": 30.134827,
+  "stopLon": 31.383745,
+  "locationType": 0,
+  "parentStation": "place_139914",
+  "wheelchairBoarding": 1,
+  "city": "Berket an Nasr",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139915",
+  "stopName": "Ring Road",
+  "stopLat": 30.096419,
+  "stopLon": 31.199582,
+  "locationType": 0,
+  "parentStation": "place_139915",
+  "wheelchairBoarding": 1,
+  "city": "Warraq Al Arab",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139917",
+  "stopName": "Rod El Farag",
+  "stopLat": 30.101907,
+  "stopLon": 31.184425,
+  "locationType": 0,
+  "parentStation": "place_139917",
+  "wheelchairBoarding": 1,
+  "city": "El-Kom El-Ahmar",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139918",
+  "stopName": "Safaa Hegazy",
+  "stopLat": 30.062279,
+  "stopLon": 31.223286,
+  "locationType": 0,
+  "parentStation": "place_139918",
+  "wheelchairBoarding": 1,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139919",
+  "stopName": "El Shams Club",
+  "stopLat": 30.125484,
+  "stopLon": 31.348879,
+  "locationType": 0,
+  "parentStation": "place_139919",
+  "wheelchairBoarding": 1,
+  "city": "AZ Zahraa WA Masaken Al Helmeyah",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139921",
+  "stopName": "Stadium",
+  "stopLat": 30.07291,
+  "stopLon": 31.317102,
+  "locationType": 0,
+  "parentStation": "place_139921",
+  "wheelchairBoarding": 1,
+  "city": "Ash Sharekat",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139922",
+  "stopName": "Sudan",
+  "stopLat": 30.070067,
+  "stopLon": 31.204738,
+  "locationType": 0,
+  "parentStation": "place_139922",
+  "wheelchairBoarding": 1,
+  "city": "Abd El-Naeem",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139997",
+  "stopName": "Boulak El Dakrour",
+  "stopLat": 30.037565,
+  "stopLon": 31.195604,
+  "locationType": 0,
+  "parentStation": "place_139997",
+  "wheelchairBoarding": 1,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139998",
+  "stopName": "Gamet El Dowel",
+  "stopLat": 30.050142,
+  "stopLon": 31.198988,
+  "locationType": 0,
+  "parentStation": "place_139998",
+  "wheelchairBoarding": 1,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "139999",
+  "stopName": "Tawfikia",
+  "stopLat": 30.065025,
+  "stopLon": 31.202437,
+  "locationType": 0,
+  "parentStation": "place_139999",
+  "wheelchairBoarding": 1,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "140000",
+  "stopName": "Cairo University",
+  "stopLat": 30.025144,
+  "stopLon": 31.201334,
+  "locationType": 0,
+  "parentStation": "place_140000",
+  "wheelchairBoarding": 1,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "140001",
+  "stopName": "Wadi El Nile",
+  "stopLat": 30.057082,
+  "stopLon": 31.201201,
+  "locationType": 0,
+  "parentStation": "place_140001",
+  "wheelchairBoarding": 1,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139883",
+  "stopName": "El Abassiya",
+  "stopLat": 30.071985,
+  "stopLon": 31.283375,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139884",
+  "stopName": "Abdou Pasha",
+  "stopLat": 30.064781,
+  "stopLon": 31.27475,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139886",
+  "stopName": "Adly Mansour",
+  "stopLat": 30.146457,
+  "stopLon": 31.42132,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Huckstep",
+  "routeIds": [
+   "L3-57",
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139887",
+  "stopName": "El Ahram",
+  "stopLat": 30.09172,
+  "stopLon": 31.326323,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Almazah",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139889",
+  "stopName": "Alf Maskan",
+  "stopLat": 30.119013,
+  "stopLon": 31.340187,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Al Matar",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139890",
+  "stopName": "Attaba",
+  "stopLat": 30.052309,
+  "stopLon": 31.24677,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139891",
+  "stopName": "Bab El Shaariya",
+  "stopLat": 30.054144,
+  "stopLon": 31.255877,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139893",
+  "stopName": "Fair Zone",
+  "stopLat": 30.073257,
+  "stopLon": 31.30098,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Al Estad",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139894",
+  "stopName": "EL-Qawmia",
+  "stopLat": 30.093229,
+  "stopLon": 31.209019,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Warraq Al Arab",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139895",
+  "stopName": "EL-Bohy",
+  "stopLat": 30.082131,
+  "stopLon": 31.210534,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Imbabah",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139897",
+  "stopName": "El Geish",
+  "stopLat": 30.061752,
+  "stopLon": 31.266882,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139899",
+  "stopName": "Haroun",
+  "stopLat": 30.10137,
+  "stopLon": 31.33297,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "El-Nozha",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139900",
+  "stopName": "Heliopolis",
+  "stopLat": 30.108421,
+  "stopLon": 31.338305,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Al Matar",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139901",
+  "stopName": "Hesham Barakat",
+  "stopLat": 30.130827,
+  "stopLon": 31.372936,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Huckstep",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139902",
+  "stopName": "El Haykestep",
+  "stopLat": 30.143856,
+  "stopLon": 31.404697,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Berket an Nasr",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139903",
+  "stopName": "Imbaba",
+  "stopLat": 30.075835,
+  "stopLon": 31.207469,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Tag Ad Dewal",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139905",
+  "stopName": "Kolleyet El Banat",
+  "stopLat": 30.084038,
+  "stopLon": 31.329018,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Al Golf",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139906",
+  "stopName": "Kit-Kat",
+  "stopLat": 30.06655,
+  "stopLon": 31.213024,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139908",
+  "stopName": "Maspero",
+  "stopLat": 30.055724,
+  "stopLon": 31.232114,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139909",
+  "stopName": "Nasser",
+  "stopLat": 30.0535,
+  "stopLon": 31.238734,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139911",
+  "stopName": "El Nozha",
+  "stopLat": 30.127878,
+  "stopLon": 31.360039,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Al Matar",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139913",
+  "stopName": "Omar Ibn El Khattab",
+  "stopLat": 30.140411,
+  "stopLon": 31.39413,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Berket an Nasr",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139914",
+  "stopName": "Qubaa",
+  "stopLat": 30.134827,
+  "stopLon": 31.383745,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Berket an Nasr",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139915",
+  "stopName": "Ring Road",
+  "stopLat": 30.096419,
+  "stopLon": 31.199582,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Warraq Al Arab",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139917",
+  "stopName": "Rod El Farag",
+  "stopLat": 30.101907,
+  "stopLon": 31.184425,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "El-Kom El-Ahmar",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139918",
+  "stopName": "Safaa Hegazy",
+  "stopLat": 30.062279,
+  "stopLon": 31.223286,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Cairo",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139919",
+  "stopName": "El Shams Club",
+  "stopLat": 30.125484,
+  "stopLon": 31.348879,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "AZ Zahraa WA Masaken Al Helmeyah",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139921",
+  "stopName": "Stadium",
+  "stopLat": 30.07291,
+  "stopLon": 31.317102,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Ash Sharekat",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139922",
+  "stopName": "Sudan",
+  "stopLat": 30.070067,
+  "stopLon": 31.204738,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Abd El-Naeem",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139997",
+  "stopName": "Boulak El Dakrour",
+  "stopLat": 30.037565,
+  "stopLon": 31.195604,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139998",
+  "stopName": "Gamet El Dowel",
+  "stopLat": 30.050142,
+  "stopLon": 31.198988,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_139999",
+  "stopName": "Tawfikia",
+  "stopLat": 30.065025,
+  "stopLon": 31.202437,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_140000",
+  "stopName": "Cairo University",
+  "stopLat": 30.025144,
+  "stopLon": 31.201334,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ },
+ {
+  "stopId": "place_140001",
+  "stopName": "Wadi El Nile",
+  "stopLat": 30.057082,
+  "stopLon": 31.201201,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Giza",
+  "routeIds": [
+   "L3-57"
+  ]
+ }
+]

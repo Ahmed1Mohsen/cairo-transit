@@ -1,0 +1,316 @@
+[
+ {
+  "stopId": "139885",
+  "stopName": "Arts and Culture City",
+  "stopLat": 30.013776,
+  "stopLon": 31.725019,
+  "locationType": 0,
+  "parentStation": "place_139885",
+  "wheelchairBoarding": 1,
+  "city": "New Administrative Capital",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139886",
+  "stopName": "Adly Mansour",
+  "stopLat": 30.146457,
+  "stopLon": 31.42132,
+  "locationType": 0,
+  "parentStation": "place_139886",
+  "wheelchairBoarding": 1,
+  "city": "Huckstep",
+  "routeIds": [
+   "L3-57",
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139888",
+  "stopName": "Capital Airport",
+  "stopLat": 30.075929,
+  "stopLon": 31.782516,
+  "locationType": 0,
+  "parentStation": "place_139888",
+  "wheelchairBoarding": 1,
+  "city": "New Administrative Capital",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139892",
+  "stopName": "Badr",
+  "stopLat": 30.175183,
+  "stopLon": 31.715848,
+  "locationType": 0,
+  "parentStation": "place_139892",
+  "wheelchairBoarding": 1,
+  "city": "Al Shorouk City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139896",
+  "stopName": "Future",
+  "stopLat": 30.173125,
+  "stopLon": 31.554193,
+  "locationType": 0,
+  "parentStation": "place_139896",
+  "wheelchairBoarding": 1,
+  "city": "El Shorouk",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139898",
+  "stopName": "Hadayek Al Assema",
+  "stopLat": 30.136704,
+  "stopLon": 31.806826,
+  "locationType": 0,
+  "parentStation": "place_139898",
+  "wheelchairBoarding": 1,
+  "city": "Capital Garden City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139904",
+  "stopName": "Industrial Park",
+  "stopLat": 30.203944,
+  "stopLon": 31.715501,
+  "locationType": 0,
+  "parentStation": "place_139904",
+  "wheelchairBoarding": 1,
+  "city": "10th of Rammadan City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139907",
+  "stopName": "Knowledge City",
+  "stopLat": 30.230734,
+  "stopLon": 31.691491,
+  "locationType": 0,
+  "parentStation": "place_139907",
+  "wheelchairBoarding": 1,
+  "city": "10th of Rammadan City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139910",
+  "stopName": "New Heliopolis",
+  "stopLat": 30.184027,
+  "stopLon": 31.652721,
+  "locationType": 0,
+  "parentStation": "place_139910",
+  "wheelchairBoarding": 1,
+  "city": "New Heliopolis City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139912",
+  "stopName": "El Obour",
+  "stopLat": 30.162973,
+  "stopLon": 31.481647,
+  "locationType": 0,
+  "parentStation": "place_139912",
+  "wheelchairBoarding": 1,
+  "city": "El Shorouk",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139916",
+  "stopName": "El Robaikey",
+  "stopLat": 30.166517,
+  "stopLon": 31.752409,
+  "locationType": 0,
+  "parentStation": "place_139916",
+  "wheelchairBoarding": 1,
+  "city": "Badr City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "139920",
+  "stopName": "El Shorouk",
+  "stopLat": 30.179547,
+  "stopLon": 31.605881,
+  "locationType": 0,
+  "parentStation": "place_139920",
+  "wheelchairBoarding": 1,
+  "city": "Al Shorouk City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139885",
+  "stopName": "Arts and Culture City",
+  "stopLat": 30.013776,
+  "stopLon": 31.725019,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "New Administrative Capital",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139886",
+  "stopName": "Adly Mansour",
+  "stopLat": 30.146457,
+  "stopLon": 31.42132,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Huckstep",
+  "routeIds": [
+   "L3-57",
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139888",
+  "stopName": "Capital Airport",
+  "stopLat": 30.075929,
+  "stopLon": 31.782516,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "New Administrative Capital",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139892",
+  "stopName": "Badr",
+  "stopLat": 30.175183,
+  "stopLon": 31.715848,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Al Shorouk City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139896",
+  "stopName": "Future",
+  "stopLat": 30.173125,
+  "stopLon": 31.554193,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "El Shorouk",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139898",
+  "stopName": "Hadayek Al Assema",
+  "stopLat": 30.136704,
+  "stopLon": 31.806826,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Capital Garden City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139904",
+  "stopName": "Industrial Park",
+  "stopLat": 30.203944,
+  "stopLon": 31.715501,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "10th of Rammadan City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139907",
+  "stopName": "Knowledge City",
+  "stopLat": 30.230734,
+  "stopLon": 31.691491,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "10th of Rammadan City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139910",
+  "stopName": "New Heliopolis",
+  "stopLat": 30.184027,
+  "stopLon": 31.652721,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "New Heliopolis City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139912",
+  "stopName": "El Obour",
+  "stopLat": 30.162973,
+  "stopLon": 31.481647,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "El Shorouk",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139916",
+  "stopName": "El Robaikey",
+  "stopLat": 30.166517,
+  "stopLon": 31.752409,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Badr City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ },
+ {
+  "stopId": "place_139920",
+  "stopName": "El Shorouk",
+  "stopLat": 30.179547,
+  "stopLon": 31.605881,
+  "locationType": 1,
+  "parentStation": "",
+  "wheelchairBoarding": 0,
+  "city": "Al Shorouk City",
+  "routeIds": [
+   "LRT-14"
+  ]
+ }
+]

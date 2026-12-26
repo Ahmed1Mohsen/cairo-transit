@@ -1,0 +1,42 @@
+[
+ {
+  "routeId": "L3-57",
+  "agencyId": "RDMC",
+  "routeShortName": "GL3",
+  "routeLongName": "Green Line 3",
+  "routeColor": "00AB8E",
+  "routeTextColor": "FFFFFF",
+  "routeType": 1,
+  "routeSortOrder": 1,
+  "directions": [
+   {
+    "directionId": 0,
+    "directionName": "Rod El Farag/Cairo University"
+   },
+   {
+    "directionId": 1,
+    "directionName": "Adly Mansour"
+   }
+  ]
+ },
+ {
+  "routeId": "LRT-14",
+  "agencyId": "RDMC",
+  "routeShortName": "LRT",
+  "routeLongName": "LRT Route",
+  "routeColor": "9F1E31",
+  "routeTextColor": "FFFFFF",
+  "routeType": 1,
+  "routeSortOrder": 2,
+  "directions": [
+   {
+    "directionId": 0,
+    "directionName": "Arts and Culture City/Badr/Knowledge City"
+   },
+   {
+    "directionId": 1,
+    "directionName": "Adly Mansour/Badr"
+   }
+  ]
+ }
+]

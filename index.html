@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>مواعيد القطار والمترو</title>
+    <meta name="description" content="مواعيد قطار العاصمة والخط الأخضر الثالث من جدول المشغل، مش تتبع لحظي." />
+    <meta name="theme-color" content="#0e1013" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <style>
+      html, body { margin: 0; padding: 0; background: #f1f0ea; }
+      body { font-family: -apple-system, "SF Arabic", "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif; }
+      #root:empty::after {
+        content: "بيحمّل المواعيد…";
+        display: block;
+        padding: 40px 16px;
+        text-align: center;
+        font-size: 14px;
+        color: #5f625b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
