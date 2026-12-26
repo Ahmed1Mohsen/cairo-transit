@@ -6,3 +6,21 @@ twa/android/
 .DS_Store
 __pycache__/
 *.pyc
+
+# the Android wrapper: the generated Gradle project and the signing key stay out of the repo
+twa/android/
+twa/app/
+twa/build/
+twa/gradle/
+twa/gradlew
+twa/gradlew.bat
+twa/gradle.properties
+twa/build.gradle
+twa/settings.gradle
+twa/manifest-checksum.txt
+twa/store_icon.png
+twa/*.keystore
+twa/*.aab
+twa/*.apk
+twa/.gradle/
+twa/*.idsig
