@@ -386,3 +386,24 @@ deploy. Totals 12427/10101/11145 and 1823/1076/1534, as published.
 Still unproven until the data actually changes: the commit-and-deploy half of
 the workflow, which runs only when `src/timetable.json` really differs. That
 fires on the first run after the checked date moves.
+
+## 2026-12-26 (evening) — TIMETABLE_HISTORY.md
+
+Every check now appends one line to TIMETABLE_HISTORY.md at the repo root:
+checked date, data date (pulled), the first 8 characters of a sha256 over the
+timetable payload (times, layout, stops, lines, headsigns; check dates left
+out), the departure totals per day type for LRT and GL3, and what changed
+against the previous line (per-line count deltas, stops and headsigns added or
+removed). Quiet days get a line too, reading "no date sampled", which is the
+point: the record has to show the operator going quiet.
+
+The refresh workflow commits that file on every run, but only deploys when
+`src/timetable.json` itself changed, and the bot commit carries `[skip ci]`, so
+a history-only commit never fires `deploy.yml` or touches Pages. `deploy.yml`
+also ignores `*.md` and `docs/**` for the same reason.
+
+Verified 2026-12-26 18:31 Cairo, run
+https://github.com/Ahmed1Mohsen/cairo-transit/actions/runs/51975822328 :
+the timetable was unchanged, the run still committed
+"timetable: check 2026-12-26 [skip ci]" (992b16a), the deploy steps were
+skipped, and no Deploy site run was created for that commit.

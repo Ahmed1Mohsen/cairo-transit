@@ -74,6 +74,16 @@ than dropped; if no weekday can be served the run fails loudly and the
 timetable stays as it was. Totals are checked against a floor and against the
 previous run, so a partial harvest can never ship.
 
+## TIMETABLE_HISTORY.md
+
+One line per scheduled check, appended by `pipeline/refresh.py` and committed by
+the refresh workflow: the check date, the data date, a hash of the timetable
+payload, the departure totals per day type for both lines, and what changed
+compared with the previous line. It is written on quiet days too, so the record
+shows how often the operator actually republishes, not only the days something
+moved. A history-only commit carries `[skip ci]` and `deploy.yml` ignores it, so
+recording a check never rebuilds or redeploys the site.
+
 ## Rules the app keeps (do not regress these)
 
 - Departures only. No map, no basemap tiles, no tab bar. The operator's
