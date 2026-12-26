@@ -99,19 +99,31 @@ recording a check never rebuilds or redeploys the site.
 
 ## Android (TWA)
 
-`twa/twa-manifest.json` wraps the site as a Trusted Web Activity, and
-`.github/workflows/android.yml` builds the AAB on GitHub's runners (this repo
-carries no Android SDK, and the signing key lives in repository secrets).
+`twa/twa-manifest.json` wraps the site as a Trusted Web Activity: package
+`app.ahmedmohsen.cairotransit`, standalone, portrait, built with Bubblewrap.
+The generated Gradle project, the signing keystore and the build outputs are
+gitignored; the manifest is the source of truth.
 
-Before the app can be verified as trusted, the site must serve
-`/.well-known/assetlinks.json` **at the domain root**, with the SHA-256 of the
-signing key:
+Build it with Bubblewrap and the keystore, whose password lives in the vault:
 
-- on a custom domain, `public/.well-known/assetlinks.json` lands at the root
-  once the domain is set in the Pages settings;
-- on a `github.io/<repo>/` project page the root belongs to the user site, so
-  the file has to be published from a separate `<user>.github.io` repo. That is
-  the one reason to prefer a custom domain for this app.
+```bash
+cd twa
+BUBBLEWRAP_KEYSTORE_PASSWORD=... BUBBLEWRAP_KEY_PASSWORD=... bubblewrap build
+```
+
+Android only opens the app full screen when the site's origin proves the app is
+its own. That proof is `.well-known/assetlinks.json` served at the origin root,
+which for this site is https://ahmed1mohsen.github.io. A project page cannot
+serve the root, so the file lives in a separate user-site repo,
+`Ahmed1Mohsen/Ahmed1Mohsen.github.io`, holding nothing else.
+
+The fingerprint in that file must be the certificate Android actually sees:
+
+- for an APK installed by sideloading, the upload key held in this repo's vault
+  item "Android upload key cairo-transit";
+- for an install from Play, the app signing key Google holds, whose SHA-256
+  appears in Play Console under App integrity. Add it alongside the upload key
+  once the first bundle is uploaded.
 
 ## What is left
 
