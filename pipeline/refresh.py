@@ -28,6 +28,10 @@ HARVEST = os.path.join(OUT, "harvest")
 APP_DATA = os.path.join(OUT, "app-data.json")
 TARGET = os.path.join(ROOT, "src", "timetable.json")
 OFFLINE = os.environ.get("TRANSIT_OFFLINE_HARVEST")
+# routes.json and stops_<route>.json describe the network, not a day. They are
+# committed with the source and seeded into each run's harvest folder: the run
+# only ever re-fetches departures.
+SEED = os.path.join(HERE, "sample-harvest")
 
 BASE = "https://orchestra-api.ratpdev.com/v3"
 LABELS = [("weekday", "أيام الأسبوع"), ("friday", "الجمعة"), ("saturday", "السبت")]
@@ -210,12 +214,25 @@ def main():
     env["TRANSIT_DATES"] = json.dumps([[l, d] for l, d, _ in days if l in picked])
 
     if not OFFLINE:
+        seeded = 0
+        for fn in sorted(os.listdir(SEED)):
+            if fn == "routes.json" or fn.startswith("stops_"):
+                dst = os.path.join(HARVEST, fn)
+                if not os.path.exists(dst):
+                    with open(os.path.join(SEED, fn), "rb") as f, open(dst, "wb") as g:
+                        g.write(f.read())
+                    seeded += 1
+        print(f"seeded {seeded} network file(s) into {HARVEST}")
+        if not any(fn.startswith("stops_") for fn in os.listdir(HARVEST)):
+            print("::error::no stops_*.json to harvest from; the network map is missing.")
+            return 1
+
         deadline = datetime.now() + timedelta(minutes=45)
         for attempt in range(12):
             rc = run([sys.executable, os.path.join(HERE, "fetch3.py"), "1200"], env=env)
-            left = [d for l, d, _ in days if l in picked
-                    for rid in ("LRT-14", "L3-57")
-                    if not os.path.exists(os.path.join(HARVEST, f"d_{rid}_{d}.json"))]
+            left = sorted({d for l, d, _ in days if l in picked
+                           for rid in ("LRT-14", "L3-57")
+                           if not os.path.exists(os.path.join(HARVEST, f"d_{rid}_{d}.json"))})
             if rc == 0 and not left:
                 break
             if datetime.now() > deadline:
