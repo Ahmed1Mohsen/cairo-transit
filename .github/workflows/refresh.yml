@@ -5,6 +5,12 @@ name: Refresh timetable
 on:
   schedule:
     - cron: '20 2 * * *'
+  # a change to the pipeline itself is the best moment to prove it still runs
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/**'
+      - '.github/workflows/refresh.yml'
   workflow_dispatch:
 
 permissions:
