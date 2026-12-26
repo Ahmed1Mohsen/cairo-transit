@@ -365,3 +365,24 @@ Verified on 2026-12-26:
   exit 0, carried days intact, totals 12427/10101/11145 and 1823/1076/1534,
   result byte-identical, so nothing is committed for no reason;
 - offline rebuild from sample-harvest: unchanged, as before.
+
+Two things the first real run of the workflow taught us (both fixed):
+- The workflow starts from a clean checkout, so `pipeline/work/harvest` is
+  empty. `fetch3.py` needs `stops_<route>.json` and `build_dataset.py` needs
+  `routes.json` before they can do anything; the run now seeds those three
+  files out of `pipeline/sample-harvest` first. The network map is committed
+  with the source, and only departures are ever re-fetched.
+- Both workflows used the concurrency group `pages`, and `deploy.yml` cancels
+  in-progress runs in its group. A push that fired both killed the harvest
+  mid-flight. The refresh workflow now has its own group, `refresh`.
+
+Run of 2026-12-26 18:18 Cairo (push-triggered, the first green one):
+https://github.com/Ahmed1Mohsen/cairo-transit/actions/runs/51974146912
+harvested weekday 2026-12-27 in 157 s (L3-57, 168 requests, 15 of them 429s
+that the retry absorbed; LRT-14 1823 departures in 13 s), carried Friday and
+Saturday, found the timetable unchanged, committed nothing and skipped the
+deploy. Totals 12427/10101/11145 and 1823/1076/1534, as published.
+
+Still unproven until the data actually changes: the commit-and-deploy half of
+the workflow, which runs only when `src/timetable.json` really differs. That
+fires on the first run after the checked date moves.
