@@ -386,3 +386,5 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+# Triggered by hand on 2026-12-27 because the scheduled run did not fire.
